@@ -1,64 +1,68 @@
 <?php
-class Vehiculo {
-    public $marca;
-    public $velocidad;
+class Calculadora {
+    private $historial = [];
     
-    // Constructor
-    public function __construct($marca) {
-        $this->marca = $marca;
-        $this->velocidad = 0;
-        echo "Vehículo creado: $this->marca | Velocidad: $this->velocidad km/h\n";
+    // Métodos de operaciones (me ayude con la ia para tener una idea como hacerle)
+    public function sumar($a, $b) {
+        $resultado = $a + $b;
+        $this->agregarAlHistorial("$a + $b = $resultado");
+        return $resultado;
     }
     
-    // Método para acelerar (límite máximo: 120 km/h)
-    public function acelerar($incremento) {
-        $nuevaVelocidad = $this->velocidad + $incremento;
-        
-        //378 es la velocidad maxima de F1 profe, agarre dato
-        if ($nuevaVelocidad <= 378) {
-            $this->velocidad = $nuevaVelocidad;
-            echo "Acelerando: +$incremento km/h | Velocidad: $this->velocidad km/h\n";
-        } else {
-            $this->velocidad = 400;
-            echo "LÍMITE: Velocidad máxima alcanzada (120 km/h)\n";
+    public function restar($a, $b) {
+        $resultado = $a - $b;
+        $this->agregarAlHistorial("$a - $b = $resultado");
+        return $resultado;
+    }
+    
+    public function multiplicar($a, $b) {
+        $resultado = $a * $b;
+        $this->agregarAlHistorial("$a * $b = $resultado");
+        return $resultado;
+    }
+    
+    //evitamos el error con el 0(porque si no explota la calculadora)
+    public function dividir($a, $b) {
+        if ($b == 0) {
+            $this->agregarAlHistorial("$a / $b = ERROR (División por cero)");
+            return "ERROR: División por cero";
+        }
+        $resultado = $a / $b;
+        $this->agregarAlHistorial("$a / $b = $resultado");
+        return $resultado;
+    }
+    
+    // Método para agregar operación al historial
+    private function agregarAlHistorial($operacion) {
+        $this->historial[] = $operacion;
+    }
+    
+    // Método para mostrar el historial (el foreach me salio en la php.net)
+    public function mostrarHistorial() {
+        echo "=== HISTORIAL DE OPERACIONES ===\n";
+        foreach ($this->historial as $indice => $operacion) {
+            echo ($indice + 1) . ". $operacion\n";
         }
     }
     
-    // Método para frenar (límite mínimo: 0 km/h)
-    public function frenar($decremento) {
-        $nuevaVelocidad = $this->velocidad - $decremento;
-        
-        if ($nuevaVelocidad >= 0) {
-            $this->velocidad = $nuevaVelocidad;
-            echo "Frenando: -$decremento km/h | Velocidad: $this->velocidad km/h\n";
-        } else {
-            $this->velocidad = 0;
-            echo "El vehículo ya está detenido (0 km/h)\n";
-        }
-    }
-    
-    // Método para mostrar información
-    public function mostrarInfo() {
-        echo "Vehículo: $this->marca | Velocidad actual: $this->velocidad km/h\n";
+    // Método para limpiar el historial
+    public function limpiarHistorial() {
+        $this->historial = [];
+        echo "Historial limpiado\n";
     }
 }
 
 // EJEMPLO DE USO
-echo "=== SIMULADOR DE VEHÍCULO ===\n";
+$calc = new Calculadora();
 
-// Crear vehículo
-$miAuto = new Vehiculo("Toyota");
+// Realizar operaciones
+echo "Resultado suma: " . $calc->sumar(10, 5) . "\n";
+echo "Resultado resta: " . $calc->restar(10, 5) . "\n";
+echo "Resultado multiplicación: " . $calc->multiplicar(10, 5) . "\n";
+echo "Resultado división: " . $calc->dividir(10, 5) . "\n";
+echo "División por cero: " . $calc->dividir(10, 0) . "\n";
 
-echo "\n--- Prueba de aceleración ---\n";
-$miAuto->acelerar(30);
-$miAuto->acelerar(50);
-$miAuto->acelerar(60);  // Intentar superar el límite
-
-echo "\n--- Prueba de frenado ---\n";
-$miAuto->frenar(40);
-$miAuto->frenar(100);  // Intentar frenar más de lo posible
-$miAuto->frenar(20);
-
-echo "\n--- Información final ---\n";
-$miAuto->mostrarInfo();
+// Mostrar historial
+echo "\n";
+$calc->mostrarHistorial();
 ?>
