@@ -1,47 +1,60 @@
 <?php
-class BancoVenezuela {
-    public $saldo;
+class Producto {
+    public $nombre;
+    public $precio;
+    public $stock;
     
-    // Constructor: abre la cuenta con saldo inicial en dolares PAPA!
-    // me ayude un poco con la ia para aprender como hacer codigo profe :c
-    public function __construct($saldoInicial = 0) {
-        $this->saldo = $saldoInicial;
-        echo "Cuenta abierta con saldo: $" . $this->saldo . "\n";
+    // le metemos un contructor como debe ser
+    public function __construct($nombre, $precio, $stock) {
+        $this->nombre = $nombre;
+        $this->precio = $precio;
+        $this->stock = $stock;
+        echo "Productazo: $this->nombre | Precio en Euro: $$this->precio | Stock: $this->stock unidades\n";
     }
     
-    // Metodo para depositar los dolares 
-    public function depositar($monto) {
-        $this->saldo += $monto;
-        echo "Depósito: +$$monto | Saldo actual: $" . $this->saldo . "\n";
+    // Método para aplicar descuento,ahora usamos el euro porque somos europeos
+    public function aplicarDescuento($porcentaje) {
+        $descuento = $this->precio * ($porcentaje / 100);
+        $this->precio -= $descuento;
+        echo "Descuento aplicado, en Euros: $porcentaje% | Nuevo precio: $$this->precio\n";
     }
     
-    // Metodo para retirar esos dolares(con un else para evitar errores con negativos)
-    public function retirar($monto) {
-        if ($monto <= $this->saldo) {
-            $this->saldo -= $monto;
-            echo "Retiro: -$$monto | Saldo actual: $" . $this->saldo . "\n";
+    // Método para mostrar información del producto
+    public function mostrarInfo() {
+        echo "Producto: $this->nombre | Precio: $$this->precio | Stock: $this->stock unidades\n";
+    }
+    
+    // Método para vender producto (reducir stock)
+    public function vender($cantidad) {
+        if ($cantidad <= $this->stock) {
+            $this->stock -= $cantidad;
+            echo "Vendido: $cantidad $this->nombre | Stock restante: $this->stock\n";
         } else {
-            echo "ERROR: Fondos insuficientes. Saldo: $" . $this->saldo . "\n";
+            echo "ERROR: Stock insuficiente. Solo hay $this->stock unidades\n";
         }
-    }
-    
-    // Método para consultar saldo
-    public function consultarSaldo() {
-        echo "Saldo actual: $" . $this->saldo . "\n";
-        return $this->saldo;
     }
 }
 
-// contexto para que se entienda que es una banco
-echo "=== Banco Venezuela ===\n";
+// EJEMPLO DE USO
+echo "=== TIENDA DE PRODUCTOS EN EUROS (Si la UTS Vendiera cosas) ===\n";
 
-// Crear cuenta con 100 verdes en el banco venezuela a bcv :c sorry
-$cuenta = new CuentaBancaria(100);
+// Crear productos
+$producto1 = new Producto("Laptop", 1000, 5);
+$producto2 = new Producto("Mouse", 50, 20);
 
-// Realizar operaciones
-$cuenta->depositar(50);     // Depositar $50
-$cuenta->retirar(30);       // Retirar $30
-$cuenta->retirar(200);      // Intentar retirar $200 (error)
-$cuenta->depositar(25);     // Depositar $25
-$cuenta->consultarSaldo();  // Consultar saldo final
+echo "\n--- Operaciones ---\n";
+
+// Aplicar descuentos
+$producto1->aplicarDescuento(15);  // 15% de descuento
+$producto2->aplicarDescuento(10);  // 10% de descuento
+
+echo "\n--- Ventas ---\n";
+// Realizar ventas
+$producto1->vender(2);
+$producto2->vender(25);  // Intentar vender más del stock disponible
+$producto2->vender(5);
+
+echo "\n--- Información Final ---\n";
+$producto1->mostrarInfo();
+$producto2->mostrarInfo();
 ?>
