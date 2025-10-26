@@ -1,56 +1,47 @@
 <?php
-class Bodega {
-    private $productos = [];
+class Esclavo {
+    public $nombre;
+    public $salario;
     
-    // Agregar producto a la tienda
-    public function agregarProducto($nombre, $precio, $stock) {
-        $this->productos[] = [
-            'nombre' => $nombre,
-            'precio' => $precio,
-            'stock' => $stock
-        ];
-        echo "Producto agregado: $nombre\n";
+    // Constructor (me pase llamando asi a la clase jajaja)
+    public function __construct($nombre, $salario) {
+        $this->nombre = $nombre;
+        $this->salario = $salario;
+        echo "Esclavo creado: $this->nombre | Salario en bcv: $$this->salario\n";
     }
     
-    // Listar solo productos con stock disponible
-    public function listarConStock() {
-        echo "=== PRODUCTOS CON STOCK ===\n";
-        $conStock = false;
+    // Método para calcular aumento en bcv
+    public function calcularAumento($porcentaje) {
+        $aumento = $this->salario * ($porcentaje / 100);
+        $nuevoSalario = $this->salario + $aumento;
         
-        foreach ($this->productos as $producto) {
-            if ($producto['stock'] > 0) {
-                echo "- {$producto['nombre']} | Precio: \${$producto['precio']} | Stock: {$producto['stock']}\n";
-                $conStock = true;
-            }
-        }
-        
-        if (!$conStock) {
-            echo "No hay productos con stock disponible\n";
-        }
+        echo "Aumento del $porcentaje%: +$$aumento | Nuevo salario: $$nuevoSalario\n";
+        return $nuevoSalario;
     }
     
-    // Listar todos los productos (incluyendo sin stock)
-    public function listarTodos() {
-        echo "=== TODOS LOS PRODUCTOS ===\n";
-        foreach ($this->productos as $producto) {
-            $stockMsg = $producto['stock'] > 0 ? $producto['stock'] : "SIN STOCK";
-            echo "- {$producto['nombre']} | Precio: \${$producto['precio']} | Stock: $stockMsg\n";
-        }
+    // Método para aplicar el aumento (actualizar salario)
+    public function aplicarAumento($porcentaje) {
+        $this->salario = $this->calcularAumento($porcentaje);
+    }
+    
+    // Mostrar información del esclavo
+    public function mostrarInfo() {
+        echo "Esclavo: $this->nombre | Bolivares actuales: $$this->salario\n";
     }
 }
 
 // EJEMPLO DE USO
-$tienda = new Tienda();
+echo "=== SISTEMA DE escla... Empleados ===\n";
 
-// Agregar productos
-$tienda->agregarProducto("Laptop php", 1000, 3);
-$tienda->agregarProducto("Mouse php", 25, 0);      // Sin stock
-$tienda->agregarProducto("Teclado php", 80, 5);
-$tienda->agregarProducto("Monitor php ", 300, 0);   // Sin stock
+// Crear empleados
+$empleado1 = new Empleado("Persona con pocos derechos", 3000);
+$empleado2 = new Empleado("persona con menos derechos", 2500);
 
-echo "\n";
-$tienda->listarConStock();
+echo "\n--- Aplicando aumentos en bcv ---\n";
+$empleado1->aplicarAumento(10);  // 10% de aumento
+$empleado2->aplicarAumento(15);  // 15% de aumento
 
-echo "\n";
-$tienda->listarTodos();
+echo "\n--- Información final ---\n";
+$empleado1->mostrarInfo();
+$empleado2->mostrarInfo();
 ?>
