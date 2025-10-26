@@ -1,60 +1,46 @@
 <?php
-class Biblioteca {
-    private $libros = [];
+class Usuario {
+    public $username;
+    private $password;
     
-    // Agregar libro a la biblioteca
-    public function agregarLibro($titulo, $autor) {
-        $this->libros[] = [
-            'titulo' => $titulo,
-            'autor' => $autor
-        ];
-        echo "Libro agregado: '$titulo' de $autor\n";
+    // Constructor
+    public function __construct($username, $password) {
+        $this->username = $username;
+        $this->password = $password;
+        echo "Usuario creado: $this->username\n";
     }
     
-    // Buscar libro por título
-    public function buscarPorTitulo($tituloBuscado) {
-        echo "Buscando: '$tituloBuscado'\n";
-        
-        foreach ($this->libros as $libro) {
-            if (strtolower($libro['titulo']) == strtolower($tituloBuscado)) {
-                echo " aca esta: '{$libro['titulo']}' de {$libro['autor']}\n";
-                return $libro;
-            }
+    // Metodo para verificar la clave
+    public function verificarPassword($passwordIngresada) {
+        if ($passwordIngresada === $this->password) {
+            echo "✓ Contraseña CORRECTA para $this->username\n";
+            return true;
+        } else {
+            echo "✗ Contraseña INCORRECTA para $this->username\n";
+            return false;
         }
-        
-        echo " No se encontró '$tituloBuscado'\n";
-        return null;
     }
     
-    // Mostrar todos los libros
-    public function mostrarTodos() {
-        echo "=== TODOS LOS BOOKS ===\n";
-        if (empty($this->libros)) {
-            echo "La biblioteca está vacía\n";
-            return;
-        }
-        
-        foreach ($this->libros as $indice => $libro) {
-            echo ($indice + 1) . ". '{$libro['titulo']}' - {$libro['autor']}\n";
-        }
+    // Mostrar información (sin mostrar contraseña importante)
+    public function mostrarInfo() {
+        echo "Usuario: $this->username\n";
     }
 }
 
-// contexto
-echo "=== BIBLIOTECA ===\n";
+// EJEMPLO DE USO
+echo "=== SISTEMA DE USUARIOS ===\n";
 
-$bib = new Biblioteca();
+// Crear usuarios
+$usuario1 = new Usuario("temi", "clave123");
+$usuario2 = new Usuario("nado", "password456");
 
-// Agregar libros
-$bib->agregarLibro("warhammer 40k", "Rick Priestley y Andy Chambers");
-$bib->agregarLibro("el señor de los anillos libros", "J. R. R. Tolkien");
-$bib->agregarLibro("El resplandor", "Stephen King");
+echo "\n--- Verificación de contraseñas ---\n";
+$usuario1->verificarPassword("clave123");     // Correcta
+$usuario1->verificarPassword("clave456");     // Incorrecta
+$usuario2->verificarPassword("password456");  // Correcta
+$usuario2->verificarPassword("pass456");      // Incorrecta
 
-echo "\n--- Búsquedas ---\n";
-$bib->buscarPorTitulo("el señor de los anillos libros");
-$bib->buscarPorTitulo("warhammer 40k");
-$bib->buscarPorTitulo("El resplandor");  // Búsqueda en minúsculas
-
-echo "\n";
-$bib->mostrarTodos();
+echo "\n--- Información de usuarios ---\n";
+$usuario1->mostrarInfo();
+$usuario2->mostrarInfo();
 ?>
