@@ -1,47 +1,50 @@
 <?php
-class Esclavo {
-    public $nombre;
-    public $salario;
+class Rectangulo {
+    public $base;
+    public $altura;
     
-    // Constructor (me pase llamando asi a la clase jajaja)
-    public function __construct($nombre, $salario) {
-        $this->nombre = $nombre;
-        $this->salario = $salario;
-        echo "Esclavo creado: $this->nombre | Salario en bcv: $$this->salario\n";
+    // Constructor
+    public function __construct($base, $altura) {
+        $this->base = $base;
+        $this->altura = $altura;
+        echo "Rectángulo creado: Base: $this->base, Altura: $this->altura\n";
     }
     
-    // Método para calcular aumento en bcv
-    public function calcularAumento($porcentaje) {
-        $aumento = $this->salario * ($porcentaje / 100);
-        $nuevoSalario = $this->salario + $aumento;
-        
-        echo "Aumento del $porcentaje%: +$$aumento | Nuevo salario: $$nuevoSalario\n";
-        return $nuevoSalario;
+    // Método para calcular el área
+    public function calcularArea() {
+        $area = $this->base * $this->altura;
+        echo "Área: $this->base × $this->altura = $area\n";
+        return $area;
     }
     
-    // Método para aplicar el aumento (actualizar salario)
-    public function aplicarAumento($porcentaje) {
-        $this->salario = $this->calcularAumento($porcentaje);
+    // Método para determinar si es un cuadrado
+    public function esCuadrado() {
+        if ($this->base == $this->altura) {
+            echo "¡Es un CUADRADO! (Base = Altura)\n";
+            return true;
+        } else {
+            echo "Es un RECTÁNGULO (Base ≠ Altura)\n";
+            return false;
+        }
     }
     
-    // Mostrar información del esclavo
+    // Mostrar información
     public function mostrarInfo() {
-        echo "Esclavo: $this->nombre | Bolivares actuales: $$this->salario\n";
+        echo "Base: $this->base | Altura: $this->altura\n";
     }
 }
 
-// EJEMPLO DE USO
-echo "=== SISTEMA DE escla... Empleados ===\n";
+// contexto
+echo "=== FIGURAS GEOMÉTRICAS ===\n";
 
-// Crear empleados
-$empleado1 = new Empleado("Persona con pocos derechos", 3000);
-$empleado2 = new Empleado("persona con menos derechos", 2500);
+// Crear rectángulos
+$figura1 = new Rectangulo(5, 3);
+$figura1->calcularArea();
+$figura1->esCuadrado();
 
-echo "\n--- Aplicando aumentos en bcv ---\n";
-$empleado1->aplicarAumento(10);  // 10% de aumento
-$empleado2->aplicarAumento(15);  // 15% de aumento
+echo "\n";
 
-echo "\n--- Información final ---\n";
-$empleado1->mostrarInfo();
-$empleado2->mostrarInfo();
+$figura2 = new Rectangulo(4, 4);
+$figura2->calcularArea();
+$figura2->esCuadrado();
 ?>
