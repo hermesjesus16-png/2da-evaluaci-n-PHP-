@@ -1,49 +1,47 @@
 <?php
-
-class Alumno {
-    // Propiedades de los alumnos
-    private $nombre;
-    private $edad;
-
-    // Constructor para inicializar los objetos Alumno
-    public function __construct($nombre, $edad) {
-        $this->nombre = $nombre;
-        $this->edad = $edad;
+class BancoVenezuela {
+    public $saldo;
+    
+    // Constructor: abre la cuenta con saldo inicial en dolares PAPA!
+    // me ayude un poco con la ia para aprender como hacer codigo profe :c
+    public function __construct($saldoInicial = 0) {
+        $this->saldo = $saldoInicial;
+        echo "Cuenta abierta con saldo: $" . $this->saldo . "\n";
     }
-
-    // Metodo para mostrar los datos del alumno
-    public function mostrarDatos() {
-        echo "Nombre: " . $this->nombre . "<br>";
-        echo "Edad: " . $this->edad . " años<br>";
+    
+    // Metodo para depositar los dolares 
+    public function depositar($monto) {
+        $this->saldo += $monto;
+        echo "Depósito: +$$monto | Saldo actual: $" . $this->saldo . "\n";
     }
-
-    // Metodo para actualizar la edad
-    public function actualizarEdad($nuevaEdad) {
-        if (is_int($nuevaEdad) && $nuevaEdad > 0) {
-            $this->edad = $nuevaEdad;
-            echo "Edad actualizada correctamente.<br>";
+    
+    // Metodo para retirar esos dolares(con un else para evitar errores con negativos)
+    public function retirar($monto) {
+        if ($monto <= $this->saldo) {
+            $this->saldo -= $monto;
+            echo "Retiro: -$$monto | Saldo actual: $" . $this->saldo . "\n";
         } else {
-            echo "Error: La edad debe ser un número entero positivo.<br>";
+            echo "ERROR: Fondos insuficientes. Saldo: $" . $this->saldo . "\n";
         }
     }
-
-    // get Para acceder a las propiedades privadas
-    public function getNombre() {
-        return $this->nombre;
-    }
-
-    public function getEdad() {
-        return $this->edad;
+    
+    // Método para consultar saldo
+    public function consultarSaldo() {
+        echo "Saldo actual: $" . $this->saldo . "\n";
+        return $this->saldo;
     }
 }
 
-// Lo que mostrara eta cosa
-$alumno1 = new Alumno("Juan Pérez", 20);
-$alumno1->mostrarDatos();  // Muestra: Nombre: Juan Pérez, Edad: 20 años
+// contexto para que se entienda que es una banco
+echo "=== Banco Venezuela ===\n";
 
-$alumno1->actualizarEdad(21);
-$alumno1->mostrarDatos();  // Muestra: Nombre: Juan Pérez, Edad: 21 años
+// Crear cuenta con 100 verdes en el banco venezuela a bcv :c sorry
+$cuenta = new CuentaBancaria(100);
 
-$alumno1->actualizarEdad(-5);  // Error: La edad debe ser un número entero positivo.
-
+// Realizar operaciones
+$cuenta->depositar(50);     // Depositar $50
+$cuenta->retirar(30);       // Retirar $30
+$cuenta->retirar(200);      // Intentar retirar $200 (error)
+$cuenta->depositar(25);     // Depositar $25
+$cuenta->consultarSaldo();  // Consultar saldo final
 ?>
