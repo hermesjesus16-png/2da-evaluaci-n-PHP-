@@ -1,60 +1,64 @@
 <?php
-class Producto {
-    public $nombre;
-    public $precio;
-    public $stock;
+class Vehiculo {
+    public $marca;
+    public $velocidad;
     
-    // le metemos un contructor como debe ser
-    public function __construct($nombre, $precio, $stock) {
-        $this->nombre = $nombre;
-        $this->precio = $precio;
-        $this->stock = $stock;
-        echo "Productazo: $this->nombre | Precio en Euro: $$this->precio | Stock: $this->stock unidades\n";
+    // Constructor
+    public function __construct($marca) {
+        $this->marca = $marca;
+        $this->velocidad = 0;
+        echo "Vehículo creado: $this->marca | Velocidad: $this->velocidad km/h\n";
     }
     
-    // Método para aplicar descuento,ahora usamos el euro porque somos europeos
-    public function aplicarDescuento($porcentaje) {
-        $descuento = $this->precio * ($porcentaje / 100);
-        $this->precio -= $descuento;
-        echo "Descuento aplicado, en Euros: $porcentaje% | Nuevo precio: $$this->precio\n";
-    }
-    
-    // Método para mostrar información del producto
-    public function mostrarInfo() {
-        echo "Producto: $this->nombre | Precio: $$this->precio | Stock: $this->stock unidades\n";
-    }
-    
-    // Método para vender producto (reducir stock)
-    public function vender($cantidad) {
-        if ($cantidad <= $this->stock) {
-            $this->stock -= $cantidad;
-            echo "Vendido: $cantidad $this->nombre | Stock restante: $this->stock\n";
+    // Método para acelerar (límite máximo: 120 km/h)
+    public function acelerar($incremento) {
+        $nuevaVelocidad = $this->velocidad + $incremento;
+        
+        //378 es la velocidad maxima de F1 profe, agarre dato
+        if ($nuevaVelocidad <= 378) {
+            $this->velocidad = $nuevaVelocidad;
+            echo "Acelerando: +$incremento km/h | Velocidad: $this->velocidad km/h\n";
         } else {
-            echo "ERROR: Stock insuficiente. Solo hay $this->stock unidades\n";
+            $this->velocidad = 400;
+            echo "LÍMITE: Velocidad máxima alcanzada (120 km/h)\n";
         }
+    }
+    
+    // Método para frenar (límite mínimo: 0 km/h)
+    public function frenar($decremento) {
+        $nuevaVelocidad = $this->velocidad - $decremento;
+        
+        if ($nuevaVelocidad >= 0) {
+            $this->velocidad = $nuevaVelocidad;
+            echo "Frenando: -$decremento km/h | Velocidad: $this->velocidad km/h\n";
+        } else {
+            $this->velocidad = 0;
+            echo "El vehículo ya está detenido (0 km/h)\n";
+        }
+    }
+    
+    // Método para mostrar información
+    public function mostrarInfo() {
+        echo "Vehículo: $this->marca | Velocidad actual: $this->velocidad km/h\n";
     }
 }
 
 // EJEMPLO DE USO
-echo "=== TIENDA DE PRODUCTOS EN EUROS (Si la UTS Vendiera cosas) ===\n";
+echo "=== SIMULADOR DE VEHÍCULO ===\n";
 
-// Crear productos
-$producto1 = new Producto("Laptop", 1000, 5);
-$producto2 = new Producto("Mouse", 50, 20);
+// Crear vehículo
+$miAuto = new Vehiculo("Toyota");
 
-echo "\n--- Operaciones ---\n";
+echo "\n--- Prueba de aceleración ---\n";
+$miAuto->acelerar(30);
+$miAuto->acelerar(50);
+$miAuto->acelerar(60);  // Intentar superar el límite
 
-// Aplicar descuentos
-$producto1->aplicarDescuento(15);  // 15% de descuento
-$producto2->aplicarDescuento(10);  // 10% de descuento
+echo "\n--- Prueba de frenado ---\n";
+$miAuto->frenar(40);
+$miAuto->frenar(100);  // Intentar frenar más de lo posible
+$miAuto->frenar(20);
 
-echo "\n--- Ventas ---\n";
-// Realizar ventas
-$producto1->vender(2);
-$producto2->vender(25);  // Intentar vender más del stock disponible
-$producto2->vender(5);
-
-echo "\n--- Información Final ---\n";
-$producto1->mostrarInfo();
-$producto2->mostrarInfo();
+echo "\n--- Información final ---\n";
+$miAuto->mostrarInfo();
 ?>
