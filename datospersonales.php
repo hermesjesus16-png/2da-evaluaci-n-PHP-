@@ -1,68 +1,56 @@
 <?php
-class Calculadora {
-    private $historial = [];
+class Bodega {
+    private $productos = [];
     
-    // Métodos de operaciones (me ayude con la ia para tener una idea como hacerle)
-    public function sumar($a, $b) {
-        $resultado = $a + $b;
-        $this->agregarAlHistorial("$a + $b = $resultado");
-        return $resultado;
+    // Agregar producto a la tienda
+    public function agregarProducto($nombre, $precio, $stock) {
+        $this->productos[] = [
+            'nombre' => $nombre,
+            'precio' => $precio,
+            'stock' => $stock
+        ];
+        echo "Producto agregado: $nombre\n";
     }
     
-    public function restar($a, $b) {
-        $resultado = $a - $b;
-        $this->agregarAlHistorial("$a - $b = $resultado");
-        return $resultado;
-    }
-    
-    public function multiplicar($a, $b) {
-        $resultado = $a * $b;
-        $this->agregarAlHistorial("$a * $b = $resultado");
-        return $resultado;
-    }
-    
-    //evitamos el error con el 0(porque si no explota la calculadora)
-    public function dividir($a, $b) {
-        if ($b == 0) {
-            $this->agregarAlHistorial("$a / $b = ERROR (División por cero)");
-            return "ERROR: División por cero";
+    // Listar solo productos con stock disponible
+    public function listarConStock() {
+        echo "=== PRODUCTOS CON STOCK ===\n";
+        $conStock = false;
+        
+        foreach ($this->productos as $producto) {
+            if ($producto['stock'] > 0) {
+                echo "- {$producto['nombre']} | Precio: \${$producto['precio']} | Stock: {$producto['stock']}\n";
+                $conStock = true;
+            }
         }
-        $resultado = $a / $b;
-        $this->agregarAlHistorial("$a / $b = $resultado");
-        return $resultado;
-    }
-    
-    // Método para agregar operación al historial
-    private function agregarAlHistorial($operacion) {
-        $this->historial[] = $operacion;
-    }
-    
-    // Método para mostrar el historial (el foreach me salio en la php.net)
-    public function mostrarHistorial() {
-        echo "=== HISTORIAL DE OPERACIONES ===\n";
-        foreach ($this->historial as $indice => $operacion) {
-            echo ($indice + 1) . ". $operacion\n";
+        
+        if (!$conStock) {
+            echo "No hay productos con stock disponible\n";
         }
     }
     
-    // Método para limpiar el historial
-    public function limpiarHistorial() {
-        $this->historial = [];
-        echo "Historial limpiado\n";
+    // Listar todos los productos (incluyendo sin stock)
+    public function listarTodos() {
+        echo "=== TODOS LOS PRODUCTOS ===\n";
+        foreach ($this->productos as $producto) {
+            $stockMsg = $producto['stock'] > 0 ? $producto['stock'] : "SIN STOCK";
+            echo "- {$producto['nombre']} | Precio: \${$producto['precio']} | Stock: $stockMsg\n";
+        }
     }
 }
 
 // EJEMPLO DE USO
-$calc = new Calculadora();
+$tienda = new Tienda();
 
-// Realizar operaciones
-echo "Resultado suma: " . $calc->sumar(10, 5) . "\n";
-echo "Resultado resta: " . $calc->restar(10, 5) . "\n";
-echo "Resultado multiplicación: " . $calc->multiplicar(10, 5) . "\n";
-echo "Resultado división: " . $calc->dividir(10, 5) . "\n";
-echo "División por cero: " . $calc->dividir(10, 0) . "\n";
+// Agregar productos
+$tienda->agregarProducto("Laptop php", 1000, 3);
+$tienda->agregarProducto("Mouse php", 25, 0);      // Sin stock
+$tienda->agregarProducto("Teclado php", 80, 5);
+$tienda->agregarProducto("Monitor php ", 300, 0);   // Sin stock
 
-// Mostrar historial
 echo "\n";
-$calc->mostrarHistorial();
+$tienda->listarConStock();
+
+echo "\n";
+$tienda->listarTodos();
 ?>
